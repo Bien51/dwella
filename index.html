@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwella Realty - Premier Real Estate in Kilimani, Nairobi</title>
+    <meta name="description" content="Dwella Realty offers an exclusive portfolio of properties for rent and sale in Kilimani, Nairobi. Your trusted international real estate consultant.">
+    
+    <!-- Google Fonts: Poppins & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables for Professional Theme --- */
+        :root {
+            --primary-color: #0A2342; /* Navy Blue */
+            --secondary-color: #C9A961; /* Gold */
+            --accent-color: #E67E22; /* Burnt Orange */
+            --dark-color: #2C3E50;
+            --light-color: #F4F6F7;
+            --text-color: #34495E;
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Lora', serif;
+        }
+
+        /* --- Global Resets & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            overflow-x: hidden; /* Prevents horizontal scroll */
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--heading-font);
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-family: var(--heading-font);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .logo i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li {
+            margin-left: 2rem;
+        }
+
+        .main-nav a {
+            font-family: var(--heading-font);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: var(--secondary-color);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        .contact-icon:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            position: relative;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 3px 0;
+            transition: all 0.3s ease-in-out;
+            transform-origin: center;
+        }
+
+        /* --- Hamburger to "X" animation --- */
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+
+        /* --- Hero Section with Parallax Video --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden; /* This is key to containing the video */
+            padding-top: 80px; /* Offset for fixed header */
+        }
+
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures video covers the area without distortion */
+            z-index: -2;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(10, 35, 66, 0.6), rgba(10, 35, 66, 0.8));
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 1;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            font-family: var(--heading-font);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.5rem;
+            background-color: var(--accent-color);
+            color: #fff;
+            font-family: var(--heading-font);
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- Search Section --- */
+        .search-section {
+            background-color: var(--light-color);
+            padding: 3rem 0;
+            margin-top: -80px;
+            position: relative;
+            z-index: 100;
+        }
+        .search-form {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-family: var(--heading-font);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        .form-group select, .form-group input {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: var(--body-font);
+        }
+        .search-form .btn {
+            width: 100%;
+        }
+
+        /* --- Properties Section --- */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .property-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .property-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .property-card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .property-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        .property-features {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+        .property-features li i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+        .property-card .btn {
+            align-self: flex-start;
+        }
+
+        /* --- Why Choose Us Section --- */
+        .why-choose-us {
+            background-color: var(--light-color);
+            text-align: center;
+        }
+        .why-choose-us h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .feature-item {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .feature-item .icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        .feature-item h3 {
+            font-size: 1.3rem;
+        }
+        .feature-item p {
+            font-size: 0.95rem;
+        }
+        
+        /* --- FACILITIES SECTION --- */
+        .facilities-section {
+            background-color: #fff;
+        }
+        .facilities-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .facility-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .facility-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .facility-item:hover img {
+            transform: scale(1.1);
+        }
+        .facility-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 35, 66, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            color: #fff;
+        }
+        .facility-overlay i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        .facility-overlay h3 {
+            font-family: var(--heading-font);
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+
+        /* --- Contact Section --- */
+        .contact-section .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info h2, .contact-form h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info p {
+            margin-bottom: 2rem;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-right: 1rem;
+            width: 30px;
+        }
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: var(--heading-font);
+            font-weight: 600;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: var(--body-font);
+            font-size: 1rem;
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .footer-links {
+            margin-bottom: 1.5rem;
+        }
+        .footer-links a {
+            color: #ccc;
+            margin: 0 1rem;
+            font-family: var(--heading-font);
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 0.75rem;
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+        .main-footer p {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* --- Responsive Design --- */
+        @media(max-width: 1024px) {
+            .properties-grid, .facilities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 768px) {
+            /* Hide video on mobile and show background image */
+            .hero video {
+                display: none;
+            }
+            .hero {
+                background: linear-gradient(rgba(10, 35, 66, 0.7), rgba(10, 35, 66, 0.8)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            }
+
+            .main-nav ul {
+                position: absolute;
+                top: 100%; /* Position right under the header */
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                flex-direction: column;
+                text-align: center;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.07);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+                padding: 0 2rem;
+            }
+            .main-nav ul.active {
+                max-height: 500px; /* A value large enough to fit the menu items */
+                padding: 2rem;
+            }
+            .main-nav ul li {
+                margin: 1rem 0;
+            }
+            .main-nav ul li:last-child {
+                margin-bottom: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            .contact-section .container {
+                grid-template-columns: 1fr;
+            }
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            .footer-links a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+            .properties-grid, .facilities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- =================== HEADER =================== -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#home" class="logo"><i class="fas fa-home"></i> Dwella Realty</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#properties">Properties</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#facilities">Facilities</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="tel:+254708035693" class="contact-icon" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================== HERO SECTION WITH PARALLAX VIDEO =================== -->
+        <section id="home" class="hero">
+            <!-- Video Source: Pexels.com -->
+            <video id="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80">
+                <source src="https://player.vimeo.com/external/329549302.sd.mp4?s=814e2670525a8c92019e1a9c7524d67b5f9a2e79&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-content">
+                <h1>Discover Your Premier Home in Kilimani</h1>
+                <p>Dwella Realty offers an exclusive portfolio of properties for rent and sale in Nairobi's most sought-after neighborhood.</p>
+                <a href="#properties" class="btn">Explore Properties</a>
+            </div>
+        </section>
+
+        <!-- =================== SEARCH SECTION =================== -->
+        <section id="search" class="search-section">
+            <div class="container">
+                <form class="search-form" id="property-filter-form">
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select name="status" id="status">
+                            <option value="all">All Types</option>
+                            <option value="for-rent">For Rent</option>
+                            <option value="for-sale">For Sale</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Property Type</label>
+                        <select name="type" id="type">
+                            <option value="all">All Types</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="townhouse">Townhouse</option>
+                            <option value="house">House</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms</label>
+                        <select name="bedrooms" id="bedrooms">
+                            <option value="all">Any</option>
+                            <option value="3">3+</option>
+                            <option value="4">4+</option>
+                            <option value="5">5+</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Search Properties</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =================== PROPERTIES SECTION =================== -->
+        <section id="properties" class="properties-section">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Featured in Kilimani</h2>
+                <p class="section-subtitle">Explore our hand-picked selection of premium homes. Each property is chosen for its quality, location, and exceptional amenities.</p>
+                
+                <div class="properties-grid" id="property-grid">
+                    <!-- Property 1 -->
+                    <article class="property-card" data-status="for-rent" data-type="apartment" data-beds="3">
+                        <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Modern 3-Bedroom Apartment">
+                        <div class="property-card-content">
+                            <h3>Modern 3-Bedroom Apartment</h3>
+                            <p class="property-price">KES 180,000 / month</p>
+                            <ul class="property-features">
+                                <li><i class="fas fa-bed"></i> 3 Beds</li>
+                                <li><i class="fas fa-bath"></i> 2 Baths</li>
+                                <li><i class="fas fa-ruler-combined"></i> 150 m²</li>
+                            </ul>
+                            <p>Stunning apartment in a secure gated community with a pool and gym. Close to Yaya Centre.</p>
+                            <a href="#contact" class="btn">Schedule a Viewing</a>
+                        </div>
+                    </article>
+
+                    <!-- Property 2 -->
+                    <article class="property-card" data-status="for-sale" data-type="townhouse" data-beds="4">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Spacious 4-Bedroom Townhouse">
+                        <div class="property-card-content">
+                            <h3>Spacious 4-Bedroom Townhouse</h3>
+                            <p class="property-price">KES 52,000,000</p>
+                            <ul class="property-features">
+                                <li><i class="fas fa-bed"></i> 4 Beds</li>
+                                <li><i class="fas fa-bath"></i> 4 Baths</li>
+                                <li><i class="fas fa-ruler-combined"></i> 320 m²</li>
+                            </ul>
+                            <p>Elegant townhouse with a private garden, DSQ, and 2-car parking. Perfect for families.</p>
+                            <a href="#contact" class="btn">Schedule a Viewing</a>
+                        </div>
+                    </article>
+
+                    <!-- Property 3 -->
+                    <article class="property-card" data-status="for-rent" data-type="apartment" data-beds="2">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Cozy 2-Bedroom Penthouse">
+                        <div class="property-card-content">
+                            <h3>Cozy 2-Bedroom Penthouse</h3>
+                            <p class="property-price">KES 95,000 / month</p>
+                            <ul class="property-features">
+                                <li><i class="fas fa-bed"></i> 2 Beds</li>
+                                <li><i class="fas fa-bath"></i> 2 Baths</li>
+                                <li><i class="fas fa-ruler-combined"></i> 110 m²</li>
+                            </ul>
+                            <p>Charming penthouse with breathtaking city views and a large rooftop terrace.</p>
+                            <a href="#contact" class="btn">Schedule a Viewing</a>
+                        </div>
+                    </article>
+
+                    <!-- Property 4 -->
+                    <article class="property-card" data-status="for-sale" data-type="house" data-beds="5">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Luxury 5-Bedroom Villa">
+                        <div class="property-card-content">
+                            <h3>Luxury 5-Bedroom Villa</h3>
+                            <p class="property-price">KES 110,000,000</p>
+                            <ul class="property-features">
+                                <li><i class="fas fa-bed"></i> 5 Beds</li>
+                                <li><i class="fas fa-bath"></i> 5 Baths</li>
+                                <li><i class="fas fa-ruler-combined"></i> 500 m²</li>
+                            </ul>
+                            <p>An exclusive villa with an infinity pool, home cinema, and state-of-the-art security.</p>
+                            <a href="#contact" class="btn">Schedule a Viewing</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== WHY CHOOSE US SECTION =================== -->
+        <section id="about" class="why-choose-us">
+            <div class="container">
+                <h2>Why Choose Dwella Realty?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <h3>Unrivaled Local Expertise</h3>
+                        <p>We live and breathe Kilimani. Our in-depth knowledge of the market, neighborhoods, and hidden gems is your greatest advantage.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Personalized, International Service</h3>
+                        <p>We cater to a global clientele, offering seamless communication and a tailored experience, whether you're in Nairobi or abroad.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Trust & Integrity</h3>
+                        <p>Your investment and peace of mind are our top priorities. We operate with complete transparency and professionalism.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-key"></i></div>
+                        <h3>Seamless Transactions</h3>
+                        <p>From initial search to handing over the keys, we guide you through every step of the buying, selling, or renting process.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== FACILITIES SECTION =================== -->
+        <section id="facilities" class="facilities-section">
+            <div class="container">
+                <h2>World-Class Facilities & Amenities</h2>
+                <p class="section-subtitle">Our properties are located in communities that offer a lifestyle of comfort, security, and convenience.</p>
+                <div class="facilities-grid">
+                    <div class="facility-item">
+                        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Swimming Pool">
+                        <div class="facility-overlay">
+                            <i class="fas fa-swimming-pool"></i>
+                            <h3>Swimming Pools</h3>
+                        </div>
+                    </div>
+                    <div class="facility-item">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Modern Gym">
+                        <div class="facility-overlay">
+                            <i class="fas fa-dumbbell"></i>
+                            <h3>Fully Equipped Gyms</h3>
+                        </div>
+                    </div>
+                    <div class="facility-item">
+                        <img src="https://images.unsplash.com/photo-1583273572044-7325467e7f59?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Secure Parking">
+                        <div class="facility-overlay">
+                            <i class="fas fa-parking"></i>
+                            <h3>Secure Parking</h3>
+                        </div>
+                    </div>
+                    <div class="facility-item">
+                        <img src="https://images.unsplash.com/photo-1547252366-5e0df5f9a5b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Children Playground">
+                        <div class="facility-overlay">
+                            <i class="fas fa-child"></i>
+                            <h3>Children's Play Areas</h3>
+                        </div>
+                    </div>
+                    <div class="facility-item">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="24/7 Security">
+                        <div class="facility-overlay">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>24/7 Security</h3>
+                        </div>
+                    </div>
+                    <div class="facility-item">
+                        <img src="https://images.unsplash.com/photo-1593111774230-75a575d425a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Football Pitch">
+                        <div class="facility-overlay">
+                            <i class="fas fa-futbol"></i>
+                            <h3>Football & Running Pitch</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== CONTACT SECTION =================== -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p>Ready to find your dream home or investment property? Let our expert consultants guide you. Contact us today for a confidential consultation.</p>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            <a href="tel:+254708035693">+254 708 035 693</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong><br>
+                            <a href="mailto:consultant@dwellarealty.co.ke">consultant@dwellarealty.co.ke</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Office:</strong><br>
+                            Kilimani, Nairobi, Kenya
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#properties">Properties</a>
+                <a href="#about">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p>&copy; 2024 Dwella Realty. All Rights Reserved. | Your Trusted Real Estate Consultant in Kilimani.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- Mobile Navigation Toggle ---
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav ul');
+
+            menuToggle.addEventListener('click', () => {
+                // Toggle the 'active' class on both the button and the menu
+                menuToggle.classList.toggle('active');
+                mainNav.classList.toggle('active');
+            });
+
+            // --- Parallax Effect for Hero Video ---
+            const heroVideo = document.getElementById('hero-video');
+            
+            window.addEventListener('scroll', () => {
+                // Only apply parallax on screens larger than 768px where video is visible
+                if (window.innerWidth > 768 && heroVideo) {
+                    const scrollPosition = window.scrollY;
+                    // Apply transform to the video. The speed is half of the scroll speed.
+                    heroVideo.style.transform = `translateY(${scrollPosition * 0.5}px)`;
+                }
+            });
+
+
+            // --- Property Filtering Logic ---
+            const filterForm = document.getElementById('property-filter-form');
+            const propertyCards = document.querySelectorAll('.property-card');
+
+            filterForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent form from actually submitting
+                filterProperties();
+            });
+
+            // Also filter on change
+            filterForm.addEventListener('change', filterProperties);
+
+            function filterProperties() {
+                const statusFilter = document.getElementById('status').value;
+                const typeFilter = document.getElementById('type').value;
+                const bedsFilter = document.getElementById('bedrooms').value;
+
+                propertyCards.forEach(card => {
+                    const status = card.dataset.status;
+                    const type = card.dataset.type;
+                    const beds = parseInt(card.dataset.beds, 10);
+
+                    let statusMatch = (statusFilter === 'all' || status === statusFilter);
+                    let typeMatch = (typeFilter === 'all' || type === typeFilter);
+                    let bedsMatch = (bedsFilter === 'all' || beds >= parseInt(bedsFilter, 10));
+
+                    if (statusMatch && typeMatch && bedsMatch) {
+                        card.style.display = 'flex'; // Use flex to maintain card structure
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // --- Contact Form Submission (Mock) ---
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real application, you would send this data to a server.
+                // For now, we'll just show a success message.
+                alert('Thank you for your message! We will get back to you shortly.');
+                contactForm.reset(); // Clear the form
+            });
+
+            // --- Smooth Scrolling for Navigation Links ---
+            const navLinks = document.querySelectorAll('.main-nav a[href^="#"], .footer-links a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Check if it's an internal link
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        if(targetSection) {
+                            const headerOffset = 80; // Height of the fixed header
+                            const elementPosition = targetSection.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                        // Close mobile menu if open
+                        mainNav.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
